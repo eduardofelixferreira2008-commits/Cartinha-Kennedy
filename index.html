@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para: Kennedy (meu branquinho) ❤️ Feliz 2027!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-dark-1: #1a050b;
+      --bg-dark-2: #2b0813;
+      --bg-dark-3: #3a0c1a;
+      --gold: #f5d076;
+      --gold-deep: #c9973e;
+      --rose: #f472b6;
+      --rose-soft: #fbcfe8;
+      --red-soft: #e11d48;
+      --paper-bg: linear-gradient(145deg, rgba(255, 246, 248, 0.96) 0%, rgba(253, 232, 238, 0.95) 55%, rgba(255, 240, 235, 0.96) 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 25%, #4a1023 0%, var(--bg-dark-3) 28%, var(--bg-dark-2) 62%, var(--bg-dark-1) 100%);
+      color: #fff;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-dancing {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-serif-body {
+      font-family: 'Lora', serif;
+    }
+
+    /* Background Canvas for Fireworks, Stars & Floating Hearts */
+    #effects-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Soft ambient glow orbs */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Main stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* Shimmering Gold Text */
+    .gold-shimmer {
+      background: linear-gradient(90deg, #f3d27a 0%, #fff4d2 40%, #d49b3b 65%, #f3d27a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Envelope Wrapper */
+    .envelope-container {
+      perspective: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-container.is-hidden {
+      opacity: 0;
+      transform: scale(0.86) translateY(-30px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(92vw, 390px);
+      height: min(62vw, 255px);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease;
+      filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.55));
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    /* Back of envelope */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #5d1227 0%, #3d0b1a 100%);
+      border-radius: 14px;
+      border: 1px solid rgba(245, 208, 118, 0.45);
+      overflow: hidden;
+    }
+
+    /* Inner paper peeking out */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #fff8fa 0%, #fde7ee 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(212, 155, 59, 0.4);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 1.2rem;
+      z-index: 2;
+    }
+
+    .envelope.is-open .envelope-letter-peek {
+      transform: translateY(-62%);
+    }
+
+    /* Front pocket flaps using clip-path */
+    .envelope-front-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #741731 0%, #520f22 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 14px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #7c1a35 0%, #551024 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 14px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #8b1d3b 0%, #631229 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      border-radius: 14px;
+      border-bottom: 1px solid rgba(245, 208, 118, 0.5);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #982143 0%, #6d152e 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+      z-index: 5;
+      border-top: 1px solid rgba(245, 208, 118, 0.65);
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Golden border line inside envelope */
+    .envelope-border-frame {
+      position: absolute;
+      inset: 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 208, 118, 0.28);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Wax Heart Seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ffe69e 0%, #e0a943 45%, #a86f18 100%);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        0 0 0 4px rgba(245, 208, 118, 0.25),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 8px rgba(105, 42, 12, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    .envelope.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.4);
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.45),
+          0 0 0 4px rgba(245, 208, 118, 0.25),
+          0 0 22px rgba(244, 114, 182, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.5),
+          0 0 0 9px rgba(245, 208, 118, 0.14),
+          0 0 36px rgba(245, 208, 118, 0.65);
+      }
+    }
+
+    /* Recipient label on front bottom */
+    .envelope-label {
+      position: absolute;
+      bottom: 11%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86%;
+      text-align: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Full Letter Card */
+    .letter-wrapper {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(38px) scale(0.96);
+      pointer-events: none;
+      display: none;
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-wrapper.is-visible {
+      display: block;
+    }
+
+    .letter-wrapper.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      position: relative;
+      background: var(--paper-bg);
+      border-radius: 24px;
+      border: 1.5px solid rgba(226, 184, 93, 0.72);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.58),
+        0 0 40px rgba(244, 114, 182, 0.16),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.45),
+        inset 0 0 0 7px rgba(212, 155, 59, 0.3);
+      padding: 2.4rem 1.6rem 2.2rem;
+      color: #421422;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .letter-card {
+        padding: 3.4rem 3.2rem 2.8rem;
+      }
+    }
+
+    /* Decorative corner ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: rgba(201, 151, 62, 0.55);
+      pointer-events: none;
+    }
+    .corner-tl { top: 14px; left: 14px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 10px; }
+    .corner-tr { top: 14px; right: 14px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 10px; }
+    .corner-bl { bottom: 14px; left: 14px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 10px; }
+    .corner-br { bottom: 14px; right: 14px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 10px; }
+
+    /* Paragraph fade-in reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating tap heart DOM animation */
+    .click-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      user-select: none;
+      animation: floatUpAndFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpAndFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translate(calc(-50% + var(--drift-x)), calc(-50% - 55px)) scale(1.15) rotate(var(--rot));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift-x) * 1.4), calc(-50% - 125px)) scale(0.85) rotate(var(--rot));
+      }
+    }
+
+    /* Subtle floating motion for prompt */
+    .float-slow {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ============================================================
+       SUPERMAN FLYING SVG & CAPE ANIMATION
+       ============================================================ */
+    #superman-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 14;
+    }
+
+    #superman-hero {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 58px;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transform: translate(-150px, -150px);
+      transform-origin: center center;
+      filter: drop-shadow(0 0 12px rgba(245, 208, 118, 0.7)) drop-shadow(0 0 22px rgba(225, 29, 72, 0.45));
+      transition: opacity 0.4s ease;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 640px) {
+      #superman-hero {
+        width: 118px;
+        height: 70px;
+      }
+    }
+
+    .superman-cape {
+      transform-origin: 58px 26px;
+      animation: capeFlutter 0.34s ease-in-out infinite alternate;
+    }
+
+    @keyframes capeFlutter {
+      0% {
+        transform: rotate(-4deg) skewY(-3deg) scaleX(0.96);
+      }
+      100% {
+        transform: rotate(6deg) skewY(4deg) scaleX(1.04);
+      }
+    }
+
+    /* Heat vision glowing eyes */
+    .superman-eye-glow {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #superman-hero.laser-active .superman-eye-glow {
+      opacity: 1;
+    }
+
+    /* Styled action buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, #d89f3c 0%, #f5d882 50%, #c88e2e 100%);
+      color: #3a0b19;
+      box-shadow: 0 10px 25px rgba(201, 151, 62, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(201, 151, 62, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-superman {
+      background: linear-gradient(135deg, #1d4ed8 0%, #e11d48 55%, #f59e0b 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 240, 180, 0.55);
+      box-shadow: 0 10px 25px rgba(29, 78, 216, 0.32), 0 0 18px rgba(225, 29, 72, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-superman:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.45), 0 0 26px rgba(245, 208, 118, 0.4);
+    }
+    .btn-superman:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-rose {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 208, 118, 0.45);
+      color: #fce7f3;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-outline-rose:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-glow w-72 h-72 bg-rose-600 top-[-40px] left-[-60px]"></div>
+  <div class="ambient-glow w-80 h-80 bg-amber-400 bottom-[-60px] right-[-40px]"></div>
+
+  <!-- Canvas for Fireworks, Stars, and Falling/Floating Hearts -->
+  <canvas id="effects-canvas"></canvas>
+
+  <!-- Dedicated Canvas for Superman Luminous Heart Trail & Sparkles -->
+  <canvas id="superman-canvas"></canvas>
+
+  <!-- Stylized Flying Superman SVG -->
+  <div id="superman-hero" aria-hidden="true">
+    <svg viewBox="0 0 120 72" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fluttering Red Cape -->
+      <path class="superman-cape"
+        d="M58 24 C42 18, 20 12, 4 22 C12 28, 10 36, 2 44 C18 46, 36 40, 56 32 Z"
+        fill="url(#capeGrad)" />
+      <!-- Back Leg & Red Boot -->
+      <path d="M52 34 L28 42 L24 38 L49 28 Z" fill="#1e40af" />
+      <path d="M28 42 L18 46 L16 41 L25 37 Z" fill="#dc2626" />
+      <!-- Front Leg & Red Boot -->
+      <path d="M56 37 L30 48 L27 43 L52 32 Z" fill="#2563eb" />
+      <path d="M30 48 L19 52 L17 47 L28 42 Z" fill="#ef4444" />
+      <!-- Red Trunks & Gold Belt -->
+      <path d="M50 28 L64 26 L62 38 L48 39 Z" fill="#dc2626" />
+      <rect x="57" y="25" width="4.5" height="13" rx="1" transform="rotate(-8 57 25)" fill="#facc15" />
+      <!-- Blue Torso -->
+      <path d="M59 24 L84 19 L86 35 L60 37 Z" fill="url(#suitGrad)" />
+      <!-- Emblem on Chest (Golden/Red Diamond) -->
+      <polygon points="73,22 81,25 77,33 69,30" fill="#facc15" stroke="#dc2626" stroke-width="1.6" />
+      <path d="M72 25.5 L77.5 26.5 M72.5 28.5 L76.5 29.5" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" />
+      <!-- Back Arm (bent) -->
+      <path d="M79 21 L92 15 L95 19 L81 26 Z" fill="#1d4ed8" />
+      <circle cx="95" cy="17" r="3.2" fill="#f6c9a0" />
+      <!-- Forward Extended Arm (Superman pose) -->
+      <path d="M81 27 L108 26 L108 32 L81 33 Z" fill="#2563eb" />
+      <!-- Forward Fist -->
+      <circle cx="110" cy="29" r="4" fill="#f6c9a0" />
+      <!-- Neck & Head -->
+      <rect x="82" y="18" width="7" height="6" rx="2" fill="#f6c9a0" />
+      <circle cx="91" cy="18" r="7.5" fill="#f6c9a0" />
+      <!-- Hair with Classic Curl -->
+      <path d="M84 17 C84 10, 96 9, 98 15 C95 13, 91 13, 88 15 C87 17, 85 18, 84 17 Z" fill="#171717" />
+      <path d="M96 14 C98 15, 98 18, 95 18" stroke="#171717" stroke-width="1.5" stroke-linecap="round" />
+      <!-- Subtle Determined Smile & Eye -->
+      <circle cx="94.5" cy="17.5" r="0.9" fill="#1f2937" />
+      <!-- Glowing Laser Eyes (active during heat vision phase) -->
+      <g class="superman-eye-glow">
+        <circle cx="92.5" cy="17.5" r="2.6" fill="rgba(239, 68, 68, 0.7)" />
+        <circle cx="92.5" cy="17.5" r="1.2" fill="#fff7ed" />
+        <circle cx="95.8" cy="17.5" r="2.8" fill="rgba(239, 68, 68, 0.85)" />
+        <circle cx="95.8" cy="17.5" r="1.3" fill="#fff7ed" />
+      </g>
+      <path d="M93.5 21 C95 22, 96.5 21.5, 97.2 20.8" stroke="#9a3412" stroke-width="0.9" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="capeGrad" x1="4" y1="22" x2="58" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#991b1b" />
+          <stop offset="50%" stop-color="#dc2626" />
+          <stop offset="100%" stop-color="#ef4444" />
+        </linearGradient>
+        <linearGradient id="suitGrad" x1="59" y1="20" x2="86" y2="37" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1e3a8a" />
+          <stop offset="55%" stop-color="#2563eb" />
+          <stop offset="100%" stop-color="#3b82f6" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Top New Year Badge -->
+    <div id="top-badge" class="mb-6 sm:mb-8 inline-flex items-center gap-2 px-5 py-2 rounded-full border border-amber-300/40 bg-white/10 backdrop-blur-md shadow-lg">
+      <span class="text-sm sm:text-base">✨</span>
+      <span class="text-xs sm:text-sm font-medium tracking-[0.2em] uppercase gold-shimmer">Feliz 2027!</span>
+      <span class="text-sm sm:text-base">🥂</span>
+    </div>
+
+    <!-- 1. INITIAL SCREEN: The Romantic Envelope -->
+    <section id="envelope-section" class="envelope-container">
+      <div class="text-center mb-7">
+        <p class="font-dancing text-2xl sm:text-3xl text-rose-200/95 tracking-wide drop-shadow">
+          Uma cartinha especial de Ano Novo...
+        </p>
+      </div>
+
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Abrir cartinha para Kennedy">
+        <div class="envelope-back"></div>
+
+        <!-- Paper peeking when opening -->
+        <div class="envelope-letter-peek">
+          <div class="text-center">
+            <p class="font-script text-3xl text-rose-800/90">Feliz Ano Novo</p>
+            <div class="w-16 h-[1px] bg-amber-400/70 mx-auto mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Envelope Flaps -->
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-border-frame"></div>
+
+        <!-- Wax Heart Seal -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#881337" class="drop-shadow-sm">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <!-- Label on Front of Envelope -->
+        <div class="envelope-label">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amber-200/85 font-medium mb-0.5">
+            Para:
+          </p>
+          <p class="font-dancing text-2xl sm:text-3xl text-rose-50 font-bold leading-tight drop-shadow">
+            Kennedy <span class="text-amber-200 font-normal">(meu branquinho)</span>
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-8 text-xs sm:text-sm text-rose-100/90 tracking-wide float-slow text-center px-4">
+        Toque no coração para abrir ✨
+      </p>
+    </section>
+
+    <!-- 2. OPENED LETTER CARD -->
+    <section id="letter-section" class="letter-wrapper">
+      <article class="letter-card">
+        <!-- Decorative Corners -->
+        <div class="corner-ornament corner-tl"></div>
+        <div class="corner-ornament corner-tr"></div>
+        <div class="corner-ornament corner-bl"></div>
+        <div class="corner-ornament corner-br"></div>
+
+        <!-- Subtle top emblem -->
+        <div class="text-center mb-4 reveal-item" data-delay="100">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100/90 border border-amber-300/60 text-rose-800 text-[11px] font-semibold tracking-[0.18em] uppercase">
+            🎆 Nosso Primeiro Ano Novo • 2027 🎆
+          </span>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <header class="text-center mb-7 reveal-item" data-delay="280">
+          <h1 class="font-script text-4xl sm:text-6xl text-rose-900 leading-tight mb-2">
+            Feliz Ano Novo, meu amor! <span class="text-3xl sm:text-5xl">❤️</span>
+          </h1>
+          <p class="font-dancing text-xl sm:text-2xl text-amber-700 font-semibold">
+            Para o meu branquinho, Kennedy
+          </p>
+          <div class="flex items-center justify-center gap-3 mt-4">
+            <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-amber-400"></span>
+            <span class="text-rose-500 text-sm">❤</span>
+            <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-amber-400"></span>
+          </div>
+        </header>
+
+        <!-- Letter Body -->
+        <div class="font-serif-body text-[15.5px] sm:text-[17px] leading-[1.9] text-[#4c1828] space-y-5 text-left sm:text-justify">
+          <p class="reveal-item" data-delay="650">
+            Feliz ano novo meu amor! Nosso primeiro ano novo juntos, e que serão de muitos pela frente, estamos no começo da nossa história, com um longo trajeto pela frente. Cometemos erros no passado, mas passamos por todas as dificuldades juntos e assim permanecemos.
+          </p>
+
+          <p class="reveal-item" data-delay="1250">
+            Meu amor, não importa o quanto eu diga pra você, nunca conseguirei expressar o tanto que amo você do fundo do meu coração e que todos os dias meu coração crê mais ainda que ter pedido você em namoro foi a melhor decisão que fiz na minha vida.
+          </p>
+
+          <p class="reveal-item" data-delay="1850">
+            Você me cura meu amor, você me faz feliz, e espero fazer o mesmo por você.
+          </p>
+
+          <p class="reveal-item" data-delay="2450">
+            Me perdoa pelos erros do passado, ver que você consertou em você tudo aquilo que me feria antes meu amor me faz todo dia pensar em maneiras de ser cada vez melhor por você, ainda não sou perfeito, mas se depender de mim meu amor, farei de você o namorado e marido mais feliz desse mundo, porque é isso que você merece, você é perfeito Kennedy e nunca me canso de falar isso, obrigado por tudo amor da minha vida!
+          </p>
+        </div>
+
+        <!-- Signature -->
+        <footer class="mt-9 pt-6 border-t border-amber-300/50 text-right reveal-item" data-delay="3100">
+          <p class="font-dancing text-2xl sm:text-3xl text-rose-900 leading-snug">
+            Com todo o meu amor,
+          </p>
+          <p class="font-script text-3xl sm:text-4xl text-amber-700 mt-1">
+            Feliz 2027 para nós! 🥂✨
+          </p>
+        </footer>
+      </article>
+
+      <!-- Interactive Romantic Buttons below the card -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 reveal-item" data-delay="3400">
+        <button id="fly-again-btn" class="btn-superman px-6 py-3 rounded-full text-sm sm:text-base font-semibold flex items-center gap-2 cursor-pointer">
+          <span>Voar de novo</span>
+          <span>🦸‍♂️❤️</span>
+        </button>
+
+        <button id="celebrate-btn" class="btn-gold px-6 py-3 rounded-full text-sm sm:text-base font-semibold flex items-center gap-2 cursor-pointer">
+          <span>Soltar mais fogos e corações</span>
+          <span>🎆❤️</span>
+        </button>
+
+        <button id="close-btn" class="btn-outline-rose px-5 py-3 rounded-full text-sm sm:text-base font-medium flex items-center gap-2 cursor-pointer">
+          <span>Fechar envelope</span>
+        </button>
+      </div>
+
+      <p class="text-center text-xs text-rose-200/75 mt-5 reveal-item" data-delay="3600">
+        Dica: toque em qualquer lugar da tela para espalhar corações 💕
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. CANVAS EFFECTS: Stars, Fireworks & Floating Hearts
+      // ============================================================
+      const canvas = document.getElementById('effects-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let isLetterOpen = false;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Twinkling background stars
+      const stars = [];
+      const STAR_COUNT = Math.min(90, Math.floor((width * height) / 14000));
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.8 + 0.4,
+          alpha: Math.random() * 0.8 + 0.2,
+          speed: Math.random() * 0.018 + 0.006,
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.35 ? '#fde68a' : '#fbcfe8'
+        });
+      }
+
+      // Firework rockets & particles
+      const fireworks = [];
+      const particles = [];
+      const FIREWORK_COLORS = ['#f5d076', '#fde68a', '#f472b6', '#fda4af', '#fb7185', '#ffffff'];
+
+      function launchFirework(x = Math.random() * (width * 0.8) + width * 0.1, targetY = Math.random() * (height * 0.42) + height * 0.1) {
+        fireworks.push({
+          x,
+          y: height + 10,
+          targetY,
+          speed: Math.random() * 3 + 5.5,
+          color: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)],
+          trail: []
+        });
+      }
+
+      function explodeFirework(x, y, baseColor, count = 42) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 3.8 + 1.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.016 + 0.01,
+            size: Math.random() * 2.4 + 1.2,
+            color: Math.random() > 0.3 ? baseColor : FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)]
+          });
+        }
+      }
+
+      // Floating canvas hearts
+      const floatingHearts = [];
+      const HEART_COLORS = ['#f43f5e', '#fb7185', '#f472b6', '#f5d076', '#fda4af'];
+
+      function spawnFloatingHeart(x = Math.random() * width, y = height + 24, burst = false) {
+        floatingHearts.push({
+          x,
+          y,
+          size: burst ? Math.random() * 14 + 10 : Math.random() * 12 + 8,
+          vy: burst ? -(Math.random() * 3.2 + 1.8) : -(Math.random() * 1.4 + 0.7),
+          vx: burst ? (Math.random() - 0.5) * 3.5 : (Math.random() - 0.5) * 0.7,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.03 + 0.015,
+          alpha: Math.random() * 0.4 + 0.55,
+          rotation: (Math.random() - 0.5) * 0.5,
+          color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+        });
+      }
+
+      function drawHeartShape(ctx, x, y, size, color, alpha, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function triggerCelebrationBurst(intensified = true) {
+        const count = intensified ? 5 : 3;
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            launchFirework();
+          }, i * 190);
+        }
+        const heartCount = intensified ? 28 : 16;
+        for (let i = 0; i < heartCount; i++) {
+          setTimeout(() => {
+            spawnFloatingHeart(Math.random() * width, height - Math.random() * 60, true);
+          }, i * 55);
+        }
+      }
+
+      // Main animation loop
+      let lastAutoFirework = 0;
+      let lastAutoHeart = 0;
+
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw twinkling stars
+        for (const s of stars) {
+          const twinkle = (Math.sin(time * s.speed * 0.1 + s.phase) + 1) * 0.5;
+          ctx.globalAlpha = 0.18 + twinkle * s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Ambient fireworks
+        const fwInterval = isLetterOpen ? 1900 : 3200;
+        if (time - lastAutoFirework > fwInterval) {
+          launchFirework();
+          lastAutoFirework = time;
+        }
+
+        // Ambient floating hearts when letter is open
+        if (isLetterOpen && time - lastAutoHeart > 340) {
+          spawnFloatingHeart();
+          lastAutoHeart = time;
+        }
+
+        // Update & draw firework rockets
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+          fw.trail.push({ x: fw.x, y: fw.y });
+          if (fw.trail.length > 8) fw.trail.shift();
+
+          fw.y -= fw.speed;
+
+          ctx.strokeStyle = fw.color;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let j = 0; j < fw.trail.length; j++) {
+            const p = fw.trail[j];
+            if (j === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.globalAlpha = 0.7;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          if (fw.y <= fw.targetY) {
+            explodeFirework(fw.x, fw.y, fw.color, isLetterOpen ? 50 : 34);
+            fireworks.splice(i, 1);
+          }
+        }
+
+        // Update & draw firework particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045; // soft gravity
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Update & draw floating hearts
+        for (let i = floatingHearts.length - 1; i >= 0; i--) {
+          const h = floatingHearts[i];
+          h.y += h.vy;
+          h.swayPhase += h.swaySpeed;
+          h.x += h.vx + Math.sin(h.swayPhase) * 0.45;
+          if (h.y < height * 0.18) {
+            h.alpha -= 0.012;
+          }
+
+          if (h.y < -40 || h.alpha <= 0) {
+            floatingHearts.splice(i, 1);
+            continue;
+          }
+
+          drawHeartShape(ctx, h.x, h.y, h.size, h.color, h.alpha, h.rotation);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+
+      // Gentle welcome firework on load
+      setTimeout(() => launchFirework(width * 0.25, height * 0.24), 450);
+      setTimeout(() => launchFirework(width * 0.75, height * 0.2), 950);
+
+      // ============================================================
+      // 2. ENVELOPE OPEN / CLOSE & LETTER REVEAL LOGIC
+      // ============================================================
+      const envelopeSection = document.getElementById('envelope-section');
+      const envelopeEl = document.getElementById('envelope');
+      const letterSection = document.getElementById('letter-section');
+      const revealItems = document.querySelectorAll('.reveal-item');
+      const celebrateBtn = document.getElementById('celebrate-btn');
+      const flyAgainBtn = document.getElementById('fly-again-btn');
+      const closeBtn = document.getElementById('close-btn');
+
+      // ============================================================
+      // 2B. SUPERMAN FLYING HEART ANIMATION
+      // ============================================================
+      const sCanvas = document.getElementById('superman-canvas');
+      const sCtx = sCanvas.getContext('2d');
+      const supermanEl = document.getElementById('superman-hero');
+
+      let sWidth = window.innerWidth;
+      let sHeight = window.innerHeight;
+
+      function resizeSupermanCanvas() {
+        sWidth = window.innerWidth;
+        sHeight = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sCanvas.width = sWidth * dpr;
+        sCanvas.height = sHeight * dpr;
+        sCanvas.style.width = `${sWidth}px`;
+        sCanvas.style.height = `${sHeight}px`;
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeSupermanCanvas);
+      resizeSupermanCanvas();
+
+      const SUPERMAN_COLORS = ['#f5d076', '#ef4444', '#3b82f6'];
+      let trailPoints = [];
+      let sSparkles = [];
+      let supermanAnim = {
+        active: false,
+        phase: 'idle', // 'drawing' | 'hovering' | 'laser' | 'holding' | 'fading' | 'idle'
+        startTime: 0,
+        duration: 4400,
+        hoverStart: 0,
+        laserStart: 0,
+        laserDuration: 2800,
+        holdUntil: 0,
+        fadeStart: 0,
+        globalAlpha: 1,
+        hoverPos: { x: 0, y: 0 },
+        lastHeartPos: { x: 0, y: 0 },
+        textReveal: 0,
+        burstDone: false
+      };
+      let autoFlyInterval = null;
+
+      // Parametric heart coordinates centered in the upper-middle sky
+      function getHeartPoint(t) {
+        const cx = sWidth * 0.5;
+        const cy = sHeight * (sWidth < 640 ? 0.30 : 0.33);
+        const scale = Math.min(sWidth, sHeight) * (sWidth < 640 ? 0.024 : 0.022);
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        return {
+          x: cx + x * scale,
+          y: cy + y * scale
+        };
+      }
+
+      // Compute center & responsive font size for "K + E" inside the heart
+      function getHeartTextMetrics() {
+        const cx = sWidth * 0.5;
+        const cy = sHeight * (sWidth < 640 ? 0.30 : 0.33) + Math.min(sWidth, sHeight) * 0.018;
+        const scale = Math.min(sWidth, sHeight) * (sWidth < 640 ? 0.024 : 0.022);
+        const fontSize = Math.max(30, Math.min(72, scale * 4.9));
+        const totalWidth = fontSize * 2.55;
+        return { cx, cy, fontSize, totalWidth, scale };
+      }
+
+      function spawnSupermanSparkle(x, y, laserMode = false) {
+        const palette = laserMode ? ['#fff7ed', '#fde68a', '#f59e0b', '#ef4444'] : SUPERMAN_COLORS;
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const speed = laserMode ? 3.2 : 1.8;
+        sSparkles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * speed * 1.4,
+          vy: (Math.random() - 0.5) * speed * 1.4 - (laserMode ? 0.8 : 0.3),
+          size: laserMode ? Math.random() * 3.8 + 1.6 : Math.random() * 3.4 + 1.4,
+          alpha: 1,
+          decay: laserMode ? Math.random() * 0.03 + 0.016 : Math.random() * 0.022 + 0.012,
+          color
+        });
+      }
+
+      function startSupermanFlight() {
+        trailPoints = [];
+        supermanAnim.active = true;
+        supermanAnim.phase = 'drawing';
+        supermanAnim.startTime = performance.now();
+        supermanAnim.globalAlpha = 1;
+        supermanAnim.textReveal = 0;
+        supermanAnim.burstDone = false;
+        supermanEl.classList.remove('laser-active');
+        supermanEl.style.opacity = '1';
+      }
+
+      function drawLaserBeam(fromX, fromY, toX, toY) {
+        sCtx.save();
+        sCtx.lineCap = 'round';
+        // Outer red plasma glow
+        sCtx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+        sCtx.lineWidth = 9;
+        sCtx.shadowColor = '#ef4444';
+        sCtx.shadowBlur = 22;
+        sCtx.beginPath();
+        sCtx.moveTo(fromX, fromY);
+        sCtx.lineTo(toX, toY);
+        sCtx.stroke();
+
+        // Mid golden energy core
+        sCtx.strokeStyle = 'rgba(250, 204, 21, 0.9)';
+        sCtx.lineWidth = 4;
+        sCtx.shadowColor = '#f59e0b';
+        sCtx.shadowBlur = 14;
+        sCtx.beginPath();
+        sCtx.moveTo(fromX, fromY);
+        sCtx.lineTo(toX, toY);
+        sCtx.stroke();
+
+        // Hot white center
+        sCtx.strokeStyle = '#fff7ed';
+        sCtx.lineWidth = 1.6;
+        sCtx.beginPath();
+        sCtx.moveTo(fromX, fromY);
+        sCtx.lineTo(toX, toY);
+        sCtx.stroke();
+        sCtx.restore();
+      }
+
+      function drawCarvedInitials(revealProgress, pulseAmount, alpha) {
+        if (revealProgress <= 0) return;
+        const { cx, cy, fontSize, totalWidth } = getHeartTextMetrics();
+        const leftX = cx - totalWidth * 0.56;
+        const clipWidth = totalWidth * 1.12 * revealProgress;
+
+        sCtx.save();
+        sCtx.globalAlpha = alpha;
+        sCtx.beginPath();
+        sCtx.rect(leftX, cy - fontSize * 0.95, clipWidth, fontSize * 1.9);
+        sCtx.clip();
+
+        sCtx.font = `700 ${fontSize}px "Dancing Script", cursive`;
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+
+        // Red neon outer aura
+        sCtx.shadowColor = '#ef4444';
+        sCtx.shadowBlur = 22 + pulseAmount * 14;
+        sCtx.fillStyle = '#fb7185';
+        sCtx.fillText('K + E', cx, cy);
+
+        // Warm golden inner glow
+        sCtx.shadowColor = '#f5d076';
+        sCtx.shadowBlur = 12 + pulseAmount * 10;
+        sCtx.fillStyle = '#fef08a';
+        sCtx.fillText('K + E', cx, cy);
+
+        // Crisp bright core
+        sCtx.shadowBlur = 0;
+        sCtx.fillStyle = '#fff7ed';
+        sCtx.fillText('K + E', cx, cy);
+
+        sCtx.restore();
+      }
+
+      function drawSupermanTrail(now) {
+        sCtx.clearRect(0, 0, sWidth, sHeight);
+
+        const hw = supermanEl.offsetWidth / 2;
+        const hh = supermanEl.offsetHeight / 2;
+        const metrics = getHeartTextMetrics();
+        let activeLaserTarget = null;
+        let pulse = 0;
+
+        if (supermanAnim.phase === 'drawing') {
+          const elapsed = now - supermanAnim.startTime;
+          const progress = Math.min(elapsed / supermanAnim.duration, 1);
+
+          // Draw heart from t = 0 to 2*PI
+          const t = progress * Math.PI * 2;
+          const pos = getHeartPoint(t);
+          const nextPos = getHeartPoint(Math.min(t + 0.04, Math.PI * 2));
+          const angleDeg = Math.atan2(nextPos.y - pos.y, nextPos.x - pos.x) * (180 / Math.PI);
+
+          supermanEl.style.transform = `translate(${pos.x - hw}px, ${pos.y - hh}px) rotate(${angleDeg}deg)`;
+          trailPoints.push({ x: pos.x, y: pos.y });
+          supermanAnim.lastHeartPos = pos;
+
+          // Emit sparkles in gold, red & blue
+          spawnSupermanSparkle(pos.x, pos.y);
+          if (Math.random() > 0.35) spawnSupermanSparkle(pos.x, pos.y);
+
+          if (progress >= 1) {
+            supermanAnim.phase = 'hovering';
+            supermanAnim.hoverStart = now;
+            supermanAnim.hoverPos = {
+              x: metrics.cx - metrics.scale * 4.2,
+              y: metrics.cy - metrics.scale * 16.5
+            };
+            // Mini celebration burst when the heart closes!
+            explodeFirework(pos.x, pos.y, '#f5d076', 32);
+          }
+        } else if (supermanAnim.phase === 'hovering') {
+          // Smoothly fly up to hover above the heart
+          const elapsed = now - supermanAnim.hoverStart;
+          const p = Math.min(elapsed / 650, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const x = supermanAnim.lastHeartPos.x + (supermanAnim.hoverPos.x - supermanAnim.lastHeartPos.x) * ease;
+          const y = supermanAnim.lastHeartPos.y + (supermanAnim.hoverPos.y - supermanAnim.lastHeartPos.y) * ease;
+          supermanEl.style.transform = `translate(${x - hw}px, ${y - hh}px) rotate(${18 * ease}deg)`;
+          spawnSupermanSparkle(x, y);
+
+          if (p >= 1) {
+            supermanAnim.phase = 'laser';
+            supermanAnim.laserStart = now;
+            supermanEl.classList.add('laser-active');
+          }
+        } else if (supermanAnim.phase === 'laser') {
+          // Hover gently while firing heat vision to engrave "K + E"
+          const elapsed = now - supermanAnim.laserStart;
+          const progress = Math.min(elapsed / supermanAnim.laserDuration, 1);
+          const bobY = Math.sin(now * 0.008) * 4;
+          const sx = supermanAnim.hoverPos.x;
+          const sy = supermanAnim.hoverPos.y + bobY;
+
+          supermanEl.style.transform = `translate(${sx - hw}px, ${sy - hh}px) rotate(18deg)`;
+          supermanAnim.textReveal = progress;
+
+          // Target sweeps from left to right carving "K + E"
+          const startX = metrics.cx - metrics.totalWidth * 0.5;
+          const endX = metrics.cx + metrics.totalWidth * 0.5;
+          const targetX = startX + (endX - startX) * progress;
+          const targetY = metrics.cy + Math.sin(progress * Math.PI * 6) * (metrics.fontSize * 0.2);
+
+          activeLaserTarget = {
+            eye1: { x: sx + hw * 0.53, y: sy - hh * 0.36 },
+            eye2: { x: sx + hw * 0.58, y: sy - hh * 0.34 },
+            toX: targetX,
+            toY: targetY
+          };
+
+          // Sparks burst where the laser hits
+          spawnSupermanSparkle(targetX, targetY, true);
+          spawnSupermanSparkle(targetX, targetY, true);
+          if (Math.random() > 0.3) spawnSupermanSparkle(targetX, targetY, true);
+
+          if (progress >= 1) {
+            supermanAnim.phase = 'holding';
+            supermanAnim.holdUntil = now + 3800;
+            supermanEl.classList.remove('laser-active');
+            if (!supermanAnim.burstDone) {
+              supermanAnim.burstDone = true;
+              explodeFirework(metrics.cx, metrics.cy, '#f5d076', 42);
+            }
+          }
+        } else if (supermanAnim.phase === 'holding') {
+          // Superman hovers proudly nearby while "K + E" pulses warmly
+          const bobY = Math.sin(now * 0.005) * 6;
+          const sx = supermanAnim.hoverPos.x + 12;
+          const sy = supermanAnim.hoverPos.y - 6 + bobY;
+          supermanEl.style.transform = `translate(${sx - hw}px, ${sy - hh}px) rotate(-10deg)`;
+          pulse = (Math.sin(now * 0.007) + 1) * 0.5;
+
+          if (now >= supermanAnim.holdUntil) {
+            supermanAnim.phase = 'fading';
+            supermanAnim.fadeStart = now;
+          }
+        } else if (supermanAnim.phase === 'fading') {
+          const fadeProgress = Math.min((now - supermanAnim.fadeStart) / 1400, 1);
+          supermanAnim.globalAlpha = 1 - fadeProgress;
+          supermanEl.style.opacity = `${1 - fadeProgress}`;
+          pulse = (Math.sin(now * 0.007) + 1) * 0.5;
+
+          if (fadeProgress >= 1) {
+            supermanAnim.phase = 'idle';
+            supermanAnim.active = false;
+            supermanEl.style.opacity = '0';
+            trailPoints = [];
+            supermanAnim.textReveal = 0;
+          }
+        }
+
+        // Render glowing multi-color heart ribbon
+        if (trailPoints.length > 1) {
+          sCtx.save();
+          sCtx.globalAlpha = supermanAnim.globalAlpha;
+          sCtx.lineCap = 'round';
+          sCtx.lineJoin = 'round';
+
+          const layers = [
+            { width: 10, color: 'rgba(59, 130, 246, 0.28)', blur: 18 },
+            { width: 6, color: 'rgba(239, 68, 68, 0.55)', blur: 12 },
+            { width: 2.8, color: 'rgba(245, 208, 118, 0.95)', blur: 8 }
+          ];
+
+          for (const layer of layers) {
+            sCtx.beginPath();
+            sCtx.strokeStyle = layer.color;
+            sCtx.lineWidth = layer.width;
+            sCtx.shadowColor = layer.color;
+            sCtx.shadowBlur = layer.blur;
+            for (let i = 0; i < trailPoints.length; i++) {
+              const pt = trailPoints[i];
+              if (i === 0) sCtx.moveTo(pt.x, pt.y);
+              else sCtx.lineTo(pt.x, pt.y);
+            }
+            sCtx.stroke();
+          }
+          sCtx.restore();
+        }
+
+        // Render carved glowing "K + E" inside the heart
+        if (supermanAnim.textReveal > 0) {
+          drawCarvedInitials(supermanAnim.textReveal, pulse, supermanAnim.globalAlpha);
+        }
+
+        // Render dual heat-vision laser beams on top
+        if (activeLaserTarget) {
+          drawLaserBeam(activeLaserTarget.eye1.x, activeLaserTarget.eye1.y, activeLaserTarget.toX, activeLaserTarget.toY);
+          drawLaserBeam(activeLaserTarget.eye2.x, activeLaserTarget.eye2.y, activeLaserTarget.toX, activeLaserTarget.toY);
+        }
+
+        // Render trailing sparkles
+        for (let i = sSparkles.length - 1; i >= 0; i--) {
+          const sp = sSparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha -= sp.decay;
+          if (sp.alpha <= 0) {
+            sSparkles.splice(i, 1);
+            continue;
+          }
+          sCtx.save();
+          sCtx.globalAlpha = sp.alpha;
+          sCtx.fillStyle = sp.color;
+          sCtx.shadowColor = sp.color;
+          sCtx.shadowBlur = 8;
+          sCtx.beginPath();
+          sCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.restore();
+        }
+
+        requestAnimationFrame(drawSupermanTrail);
+      }
+
+      requestAnimationFrame(drawSupermanTrail);
+
+      let revealTimeouts = [];
+
+      function clearRevealTimeouts() {
+        for (const t of revealTimeouts) clearTimeout(t);
+        revealTimeouts = [];
+      }
+
+      function openEnvelope() {
+        if (isLetterOpen) return;
+        isLetterOpen = true;
+        envelopeEl.classList.add('is-open');
+
+        // Start celebration fireworks & hearts
+        triggerCelebrationBurst(true);
+
+        // Launch Superman flying heart shortly after opening
+        setTimeout(() => {
+          if (isLetterOpen) startSupermanFlight();
+        }, 1050);
+
+        // Gentle periodic replay while letter stays open
+        if (autoFlyInterval) clearInterval(autoFlyInterval);
+        autoFlyInterval = setInterval(() => {
+          if (isLetterOpen && supermanAnim.phase === 'idle') {
+            startSupermanFlight();
+          }
+        }, 16000);
+
+        // Transition from envelope to full letter
+        setTimeout(() => {
+          envelopeSection.classList.add('is-hidden');
+          letterSection.classList.add('is-visible');
+
+          // Small frame delay to trigger smooth CSS transition
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              letterSection.classList.add('is-active');
+            });
+          });
+
+          // Smooth fade-in of each paragraph
+          clearRevealTimeouts();
+          revealItems.forEach((el) => {
+            const delay = parseInt(el.dataset.delay || '0', 10);
+            const t = setTimeout(() => {
+              el.classList.add('is-shown');
+            }, delay);
+            revealTimeouts.push(t);
+          });
+        }, 780);
+      }
+
+      function closeEnvelope() {
+        isLetterOpen = false;
+        clearRevealTimeouts();
+        if (autoFlyInterval) {
+          clearInterval(autoFlyInterval);
+          autoFlyInterval = null;
+        }
+        supermanAnim.phase = 'idle';
+        supermanAnim.active = false;
+        supermanAnim.textReveal = 0;
+        supermanEl.classList.remove('laser-active');
+        supermanEl.style.opacity = '0';
+        trailPoints = [];
+
+        letterSection.classList.remove('is-active');
+        setTimeout(() => {
+          letterSection.classList.remove('is-visible');
+          revealItems.forEach((el) => el.classList.remove('is-shown'));
+          envelopeSection.classList.remove('is-hidden');
+          envelopeEl.classList.remove('is-open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 520);
+      }
+
+      envelopeEl.addEventListener('click', openEnvelope);
+      envelopeEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      celebrateBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerCelebrationBurst(true);
+      });
+
+      flyAgainBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startSupermanFlight();
+      });
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeEnvelope();
+      });
+
+      // ============================================================
+      // 3. CLICK / TAP ANYWHERE TO SPAWN SMALL FLOATING HEARTS
+      // ============================================================
+      const EMOJI_HEARTS = ['❤️', '💖', '💕', '💗', '✨', '💛'];
+
+      document.addEventListener('pointerdown', (e) => {
+        // Avoid double-spawning inside buttons if desired, still cute to allow!
+        const heartCount = 3;
+        for (let i = 0; i < heartCount; i++) {
+          const span = document.createElement('span');
+          span.className = 'click-heart';
+          span.textContent = EMOJI_HEARTS[Math.floor(Math.random() * EMOJI_HEARTS.length)];
+          const size = Math.floor(Math.random() * 12) + 15;
+          const driftX = `${(Math.random() - 0.5) * 70}px`;
+          const rot = `${(Math.random() - 0.5) * 45}deg`;
+
+          span.style.left = `${e.clientX}px`;
+          span.style.top = `${e.clientY}px`;
+          span.style.fontSize = `${size}px`;
+          span.style.setProperty('--drift-x', driftX);
+          span.style.setProperty('--rot', rot);
+
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 1450);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
